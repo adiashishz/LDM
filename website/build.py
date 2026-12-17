@@ -22,6 +22,9 @@ ASSETS = {
     "icon.svg": ROOT / "ldm/src/ldm/resources/io.github.adiashishz.LDM.svg",
     "screenshot.png": ROOT / "ldm/data/screenshots/main.png",
     "screenshot-dark.png": ROOT / "ldm/data/screenshots/main-dark.png",
+    "launch.mp4": HERE / "media/launch.mp4",
+    "launch.webm": HERE / "media/launch.webm",
+    "launch-poster.jpg": HERE / "media/launch-poster.jpg",
 }
 
 

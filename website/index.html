@@ -60,8 +60,9 @@
   .button.primary { background: var(--accent); color: var(--accent-fg); }
   .button.secondary { background: var(--pill); color: var(--fg); }
   .shot { max-width: 1000px; margin: 48px auto 0; padding: 0 max(16px, 4vw); }
-  .shot img { display: block; width: 100%; height: auto; border-radius: 14px;
+  .shot img, .shot video { display: block; width: 100%; height: auto; border-radius: 14px;
               box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 18px 48px rgba(36, 31, 49, .16); }
+  .shot video { aspect-ratio: 16 / 9; background: #1e1e20; }
 
   section.part { padding-top: 96px; }
   section.part .wrap { display: flex; flex-direction: column; gap: 20px; }
@@ -135,11 +136,17 @@
       </div>
     </div>
     <div class="shot">
-      <picture>
-        <source srcset="screenshot-dark.png" media="(prefers-color-scheme: dark)">
-        <img src="screenshot.png" width="1000" height="656"
-             alt="LDM's main window: downloads by category and queue, with the connections and details of the one in progress">
-      </picture>
+      <video id="launch-video" width="1000" height="563" poster="launch-poster.jpg" autoplay muted loop playsinline
+             controls preload="metadata"
+             aria-label="A 46-second tour of LDM: its main window, files, videos, torrents, scheduler, browser extension and background service">
+        <source src="launch.webm" type="video/webm">
+        <source src="launch.mp4" type="video/mp4">
+        <picture>
+          <source srcset="screenshot-dark.png" media="(prefers-color-scheme: dark)">
+          <img src="screenshot.png" width="1000" height="656"
+               alt="LDM's main window: downloads by category and queue, with the connections and details of the one in progress">
+        </picture>
+      </video>
     </div>
   </section>
 
@@ -263,6 +270,13 @@
 </footer>
 
 <script>
+  // The launch video plays by itself unless the visitor asked for reduced motion.
+  const launchVideo = document.getElementById("launch-video");
+  if (launchVideo && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    launchVideo.removeAttribute("autoplay");
+    launchVideo.pause();
+  }
+
   // Install tabs (arrow keys move between them) and Copy buttons.
   const tabs = [...document.querySelectorAll('[role="tab"]')];
   function select(tab) {
